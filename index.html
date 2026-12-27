@@ -5,40 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Harshit Agrawal — Software Engineer</title>
   <meta name="description" content="Harshit Agrawal — Senior Software Engineer specialising in Generative AI, LLM Applications, and Distributed Systems." />
+  <meta name="theme-color" content="#0a0d12" />
+  <link rel="canonical" href="https://iamharshit13.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0d12'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%236ea8fe' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23edf2f7'%3EHA%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Harshit Agrawal — Software Engineer" />
+  <meta property="og:description" content="Senior Software Engineer specialising in Generative AI, LLM Applications, and Distributed Systems." />
+  <meta property="og:url" content="https://iamharshit13.github.io/" />
+  <meta property="og:site_name" content="HarshitVerse" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Harshit Agrawal — Software Engineer" />
+  <meta name="twitter:description" content="Senior Software Engineer specialising in Generative AI, LLM Applications, and Distributed Systems." />
+
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
+  <div class="cursor-spotlight" id="cursor-spotlight" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#">HA<span class="brand-dot">_</span></a>
+      <a class="brand" href="#" aria-label="Harshit Agrawal — Home">
+        <span class="brand-mark" aria-hidden="true">HA</span>
+        <span class="brand-text">
+          <span class="brand-name">Harshit Agrawal</span>
+          <span class="brand-role">GenAI · Distributed Systems</span>
+        </span>
+      </a>
       <nav class="nav" aria-label="Primary navigation">
-        <a href="#about"      class="nav-link">About</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#projects"   class="nav-link">Projects</a>
-        <a href="#skills"     class="nav-link">Skills</a>
-        <a href="#contact"    class="nav-link">Contact</a>
+        <div class="nav-pill">
+          <a href="#about"      class="nav-link">About</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#projects"   class="nav-link">Projects</a>
+          <a href="#skills"     class="nav-link">Skills</a>
+          <a href="#contact"    class="nav-link">Contact</a>
+        </div>
       </nav>
-      <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation">
+      <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
         <span></span><span></span>
       </button>
     </div>
-    <div class="mobile-nav" id="mobile-nav">
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
       <a href="#about"      class="nav-link">About</a>
       <a href="#experience" class="nav-link">Experience</a>
       <a href="#projects"   class="nav-link">Projects</a>
       <a href="#skills"     class="nav-link">Skills</a>
       <a href="#contact"    class="nav-link">Contact</a>
-    </div>
+    </nav>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <main>
+  <main id="main-content">
 
     <!-- HERO -->
     <section class="hero" id="hero">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-grid" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
       <div class="container hero-inner">
         <div class="hero-content">
@@ -50,40 +78,143 @@
             <span class="accent">Engineer.</span>
           </h1>
           <p class="hero-sub reveal delay-2">
-            I build production-grade <em>Generative AI systems</em>, distributed backends,
-            and high-scale data platforms. 4+ years shipping real things for real companies.
+            I build production-grade <span class="kinetic-wrap"><span class="kinetic-text" id="kinetic-text">Generative AI systems</span></span>, distributed backends,
+            and high-scale data platforms. 5+ years shipping real impact at enterprise scale.
           </p>
           <div class="hero-cta reveal delay-3">
             <a class="btn-primary" href="#experience">View Experience <span class="arrow">→</span></a>
             <a class="btn-secondary" href="#contact">Get in Touch</a>
           </div>
           <div class="hero-meta reveal delay-4">
-            <span>📍 Pune, India</span>
-            <span class="sep">·</span>
+            <span class="meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Pune, India
+            </span>
+            <span class="sep" aria-hidden="true">·</span>
             <span>EY · Persistent Systems</span>
-            <span class="sep">·</span>
+            <span class="sep" aria-hidden="true">·</span>
             <span>Python · LLMs · AWS · Azure</span>
           </div>
         </div>
 
-        <div class="hero-visual reveal delay-2" aria-hidden="true">
-          <div class="ring r1"></div>
-          <div class="ring r2"></div>
-          <div class="badge-core"><span>HA</span></div>
-          <div class="orbit o1"><div class="orb-dot"></div></div>
-          <div class="orbit o2"><div class="orb-dot d2"></div></div>
-        </div>
+        <aside class="hero-visual reveal delay-2" aria-label="Interactive system showcase">
+          <div class="showcase-card profile-card" id="showcase-card">
+            <div class="sc-topbar">
+              <div class="sc-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="sc-status"><span class="sc-live-dot" aria-hidden="true"></span>production.ai</div>
+            </div>
+
+            <div class="sc-tabs" role="tablist" aria-label="System highlights">
+              <button type="button" class="sc-tab active" role="tab" aria-selected="true" aria-controls="sc-panel-pipeline" data-sc-tab="pipeline">Pipeline</button>
+              <button type="button" class="sc-tab" role="tab" aria-selected="false" aria-controls="sc-panel-stack" data-sc-tab="stack">Stack</button>
+              <button type="button" class="sc-tab" role="tab" aria-selected="false" aria-controls="sc-panel-certs" data-sc-tab="certs">Certs</button>
+            </div>
+
+            <div class="sc-panels">
+              <!-- TAB 1: LIVE PIPELINE ARCHITECTURE -->
+              <div class="sc-panel active" id="sc-panel-pipeline" role="tabpanel">
+                <div class="sc-caption">EY · Azure GenAI Email Engine</div>
+                <div class="flow-list">
+                  <div class="flow-node fn-cyan">
+                    <span class="fn-icon" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </span>
+                    <div class="fn-body">
+                      <div class="fn-title">Inbound Mail Stream</div>
+                      <div class="fn-meta">17,000+ emails / day · ~1 / 5s</div>
+                    </div>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"><span class="flow-pulse"></span></div>
+                  <div class="flow-node fn-sapphire">
+                    <span class="fn-icon" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+                    </span>
+                    <div class="fn-body">
+                      <div class="fn-title">Azure OpenAI + RAG</div>
+                      <div class="fn-meta">AI Search · Multi-turn memory</div>
+                    </div>
+                  </div>
+                  <div class="flow-connector fc-2" aria-hidden="true"><span class="flow-pulse"></span></div>
+                  <div class="flow-node fn-emerald">
+                    <span class="fn-icon" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                    <div class="fn-body">
+                      <div class="fn-title">Tool Calling &amp; Guardrails</div>
+                      <div class="fn-meta">85%+ accuracy · &lt;10% HITL</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="sc-chips">
+                  <span class="chip-violet">PII Redaction</span>
+                  <span class="chip-cyan">SAP Sync</span>
+                  <span class="chip-emerald">60% Effort Cut</span>
+                </div>
+              </div>
+
+              <!-- TAB 2: CORE STACK -->
+              <div class="sc-panel" id="sc-panel-stack" role="tabpanel" hidden>
+                <div class="sc-caption">Core Production Stack</div>
+                <div class="mini-stack">
+                  <div class="ms-row">
+                    <span class="ms-lbl"><i class="sg-dot d-ai"></i>AI / RAG</span>
+                    <span class="ms-val">GPT-4 · Azure OpenAI · LangChain · Bedrock</span>
+                  </div>
+                  <div class="ms-row">
+                    <span class="ms-lbl"><i class="sg-dot d-be"></i>Backend</span>
+                    <span class="ms-val">Python · FastAPI · Django · Microservices</span>
+                  </div>
+                  <div class="ms-row">
+                    <span class="ms-lbl"><i class="sg-dot d-data"></i>Data</span>
+                    <span class="ms-val">Snowflake · Kafka · StreamSets · Redis</span>
+                  </div>
+                  <div class="ms-row">
+                    <span class="ms-lbl"><i class="sg-dot d-cloud"></i>Cloud</span>
+                    <span class="ms-val">AWS · Azure · OCI · Docker · K8s</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: CERTIFICATIONS & EDUCATION -->
+              <div class="sc-panel" id="sc-panel-certs" role="tabpanel" hidden>
+                <div class="sc-caption">Credentials &amp; Education</div>
+                <ul class="cert-list">
+                  <li>
+                    <span class="cert-name">SnowPro Core Certification</span>
+                    <span class="cert-yr c-cyan">2024</span>
+                  </li>
+                  <li>
+                    <span class="cert-name">Azure AI Fundamentals (AI-900)</span>
+                    <span class="cert-yr c-sapphire">2023</span>
+                  </li>
+                  <li>
+                    <span class="cert-name">Azure Fundamentals (AZ-900)</span>
+                    <span class="cert-yr c-sapphire">2023</span>
+                  </li>
+                  <li>
+                    <span class="cert-name">Adv. Cybersecurity · IIIT-B</span>
+                    <span class="cert-yr c-violet">2021</span>
+                  </li>
+                </ul>
+                <div class="cert-edu">
+                  <span>B.Tech CS &amp; IT · Symbiosis</span>
+                  <strong>9.1 / 10</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
       </div>
 
       <div class="container">
         <div class="stat-strip reveal delay-4">
-          <div class="ss-item"><span class="ss-num">4+</span><span class="ss-lbl">Years experience</span></div>
+          <div class="ss-item"><span class="ss-num c-sapphire" data-count="5" data-suffix="+">5+</span><span class="ss-lbl">Years experience</span></div>
           <div class="ss-div"></div>
-          <div class="ss-item"><span class="ss-num">90%</span><span class="ss-lbl">Workflow automation</span></div>
+          <div class="ss-item"><span class="ss-num c-cyan" data-count="17" data-suffix="K+">17K+</span><span class="ss-lbl">Daily emails automated</span></div>
           <div class="ss-div"></div>
-          <div class="ss-item"><span class="ss-num">60%</span><span class="ss-lbl">Processing effort cut</span></div>
+          <div class="ss-item"><span class="ss-num c-emerald" data-count="90" data-suffix="%">90%</span><span class="ss-lbl">Manual workload cut</span></div>
           <div class="ss-div"></div>
-          <div class="ss-item"><span class="ss-num">99.9%</span><span class="ss-lbl">Platform reliability</span></div>
+          <div class="ss-item"><span class="ss-num c-violet" data-count="85" data-suffix="%+">85%+</span><span class="ss-lbl">LLM response accuracy</span></div>
         </div>
       </div>
     </section>
@@ -96,20 +227,40 @@
         <div class="about-grid">
           <div class="about-text">
             <p class="about-lead">
-              Software Engineer with 4+ years building scalable backend systems, distributed architectures, and production-grade Generative AI applications for enterprise-scale platforms.
+              Software Engineer with 5+ years building scalable backend systems, distributed architectures, and production-grade Generative AI applications for enterprise-scale platforms.
             </p>
             <p class="about-body">
-              Currently a Senior Consultant at EY, focused on LLM-powered automation across logistics and supply chains. Before that, I spent four years at Persistent Systems taking a SaaS platform from zero to automating 90% of enterprise workflows. My sweet spot is the intersection of AI and infrastructure — where models meet production.
+              Currently a Senior Consultant at EY, engineering an Azure-hosted GenAI email automation platform processing 17,000+ emails daily across logistics and supply chains. Previously, I spent four years at Persistent Systems taking a GenAI SaaS platform from zero to automating 90% of enterprise workflows. My sweet spot is the intersection of AI and infrastructure — where models meet production.
             </p>
             <p class="about-body mt">
               B.Tech in Computer Science from Symbiosis University of Applied Sciences — CGPA 9.1/10. Published ML researcher.
             </p>
           </div>
           <div class="about-cards">
-            <div class="ac"><span class="ac-icon">⚡</span><span>Performance-first engineering</span></div>
-            <div class="ac"><span class="ac-icon">🤖</span><span>LLM apps &amp; RAG pipelines</span></div>
-            <div class="ac"><span class="ac-icon">☁️</span><span>AWS · Azure · Oracle Cloud</span></div>
-            <div class="ac"><span class="ac-icon">🔬</span><span>Published ML researcher</span></div>
+            <div class="ac ac-sapphire">
+              <span class="ac-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+              <span>Performance-first engineering</span>
+            </div>
+            <div class="ac ac-violet">
+              <span class="ac-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+              </span>
+              <span>LLM apps &amp; RAG pipelines</span>
+            </div>
+            <div class="ac ac-cyan">
+              <span class="ac-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+              </span>
+              <span>AWS · Azure · Oracle Cloud</span>
+            </div>
+            <div class="ac ac-emerald">
+              <span class="ac-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <span>Published ML researcher</span>
+            </div>
           </div>
         </div>
       </section>
@@ -117,7 +268,8 @@
       <!-- EXPERIENCE -->
       <section id="experience" class="section reveal">
         <div class="sec-label">02 — Experience</div>
-        <div class="timeline">
+        <div class="timeline" id="timeline">
+          <div class="tl-track" aria-hidden="true"><div class="tl-progress" id="tl-progress"></div></div>
 
           <div class="tl-item">
             <div class="tl-left">
@@ -127,18 +279,29 @@
             </div>
             <div class="tl-mid">
               <div class="tl-dot active"></div>
-              <div class="tl-line"></div>
             </div>
-            <div class="tl-right">
-              <h3 class="tl-role">Senior Consultant — Software Engineer</h3>
+            <article class="tl-card">
+              <div class="tl-card-head">
+                <h3 class="tl-role">Senior Consultant — Software Engineer, GenAI</h3>
+                <span class="tl-badge-now"><span class="dot-mini" aria-hidden="true"></span>Current</span>
+              </div>
+              <div class="tl-metrics" aria-label="Key impact metrics">
+                <div class="tm"><strong>17,000+</strong><span>emails / day</span></div>
+                <div class="tm"><strong>60%</strong><span>less manual effort</span></div>
+                <div class="tm"><strong>85%+</strong><span>accuracy (from &lt;60%)</span></div>
+                <div class="tm"><strong>&lt;10%</strong><span>HITL (from 40%)</span></div>
+              </div>
               <div class="tl-tags">
-                <span>OpenAI</span><span>LangChain</span><span>LlamaIndex</span><span>Azure</span><span>Python</span><span>SAP</span>
+                <span>Azure OpenAI</span><span>Azure AI Search</span><span>LangChain</span><span>LlamaIndex</span><span>Azure Functions</span><span>SAP</span><span>Python</span>
               </div>
               <ul class="tl-list">
-                <li>Built a GenAI-powered email automation system for logistics and supply chain — <strong>reducing manual processing effort by 60%</strong> and improving response turnaround time.</li>
-                <li>Developed scalable backend services with Python and Azure (Functions, Web Services), integrating SAP enterprise data for real-time tracking, insights, and workflow automation.</li>
+                <li>Built and deployed a production Azure-hosted GenAI email automation platform for logistics and supply chain using Azure OpenAI, processing <strong>17,000+ emails daily</strong> (~1 every 5 seconds) and <strong>reducing manual intervention by 60%</strong>.</li>
+                <li>Architected stateful email thread intelligence with multi-turn memory, context handling, and <strong>function/tool calling</strong> to parse full mail chains, execute structured actions, and extract accurate data across conversations.</li>
+                <li>Engineered LLM evaluation harnesses and <strong>Azure AI Search RAG tuning</strong> with iterative prompt optimization, lifting response accuracy from <strong>&lt;60% to consistently above 85%+</strong> and cutting human-in-the-loop dependency from <strong>40% to under 10%</strong>.</li>
+                <li>Developed scalable, API-driven backend services on <strong>Azure (Functions, Web Services)</strong> integrated with <strong>SAP enterprise data</strong> for real-time shipment tracking, workflow automation, and operational insights.</li>
+                <li>Applied <strong>PII redaction and LLM guardrails</strong> alongside Application Insights, Azure Monitor, and Key Vault for secure, observable production operations, collaborating directly with client stakeholders during milestone reviews.</li>
               </ul>
-            </div>
+            </article>
           </div>
 
           <div class="tl-item">
@@ -150,20 +313,28 @@
             <div class="tl-mid">
               <div class="tl-dot"></div>
             </div>
-            <div class="tl-right">
-              <h3 class="tl-role">Lead Software Engineer</h3>
+            <article class="tl-card">
+              <div class="tl-card-head">
+                <h3 class="tl-role">Senior Software Engineer</h3>
+                <span class="tl-tenure">4 yrs</span>
+              </div>
+              <div class="tl-metrics" aria-label="Key impact metrics">
+                <div class="tm"><strong>90%</strong><span>workload automated</span></div>
+                <div class="tm"><strong>35%</strong><span>accuracy gain</span></div>
+                <div class="tm"><strong>65+</strong><span>data pipelines</span></div>
+                <div class="tm"><strong>20%</strong><span>cloud cost cut</span></div>
+              </div>
               <div class="tl-tags">
-                <span>GPT-4</span><span>AWS Bedrock</span><span>LangChain</span><span>StreamSets</span><span>Snowflake</span><span>Kafka</span>
+                <span>GPT-4</span><span>AWS Bedrock</span><span>LangChain</span><span>LlamaIndex</span><span>Snowflake</span><span>Kafka</span><span>StreamSets</span>
               </div>
               <ul class="tl-list">
-                <li>Built and deployed a production GenAI SaaS platform using GPT-4, LangChain, LlamaIndex and AWS Bedrock — <strong>automating 90% of enterprise workflows</strong>.</li>
-                <li>Designed scalable distributed backend systems for high-scale LLM platforms including APIs, LLM orchestration, vector search, and data pipelines.</li>
-                <li>Improved LLM response accuracy by <strong>35%</strong> through advanced prompt engineering, RAG optimisation, and robust OpenAPI integrations.</li>
-                <li>Developed 15+ high-throughput ETL and real-time data pipelines — <strong>increasing pipeline performance by 50%</strong>.</li>
-                <li>Ensured <strong>99.9% platform reliability</strong> across AWS and Oracle Cloud through automated provisioning, monitoring, and scheduling.</li>
-                <li>Reduced cloud infrastructure costs by <strong>20%</strong> and accelerated delivery by 30%.</li>
+                <li>Architected and delivered a production GenAI SaaS platform automating multi-workflow operations across thousands of enterprise users — <strong>cutting manual workload by 90%</strong> and <strong>accelerating turnaround by 30%</strong>.</li>
+                <li>Led end-to-end system design and multi-agent LLM/RAG architecture using <strong>GPT-4, LangChain, LlamaIndex, and AWS Bedrock</strong>, owning agent orchestration, tool calling, embeddings, vector search, APIs, and cloud infrastructure.</li>
+                <li>Improved <strong>LLM response accuracy by 35%</strong> through advanced prompt engineering, RAG pipeline optimization, and OpenAPI integrations — reducing hallucinations and increasing client trust in AI outputs.</li>
+                <li>Built <strong>65+ high-throughput ETL and real-time data pipelines</strong> with Snowflake, Kafka, and StreamSets, <strong>increasing pipeline performance by 50%</strong> to power real-time operational insights across workflows.</li>
+                <li>Progressed from individual contributor to <strong>technical lead of 3–5 engineers</strong>, driving architecture decisions, CI/CD, and cloud tuning to <strong>cut AWS &amp; Oracle Cloud costs by 20%</strong> while maintaining <strong>95%+ uptime</strong>.</li>
               </ul>
-            </div>
+            </article>
           </div>
 
         </div>
@@ -171,12 +342,20 @@
 
       <!-- PROJECTS -->
       <section id="projects" class="section reveal">
-        <div class="sec-label">03 — Projects &amp; Publications</div>
-        <div class="proj-grid">
-          <article class="proj-card">
+        <div class="sec-head">
+          <div class="sec-label">03 — Projects &amp; Publications</div>
+          <div class="proj-filters" role="group" aria-label="Filter projects by category">
+            <button type="button" class="pf-btn active" data-filter="all" aria-pressed="true">All <span class="pf-count">5</span></button>
+            <button type="button" class="pf-btn" data-filter="genai" aria-pressed="false">GenAI <span class="pf-count">2</span></button>
+            <button type="button" class="pf-btn" data-filter="systems" aria-pressed="false">Systems <span class="pf-count">1</span></button>
+            <button type="button" class="pf-btn" data-filter="research" aria-pressed="false">ML &amp; Research <span class="pf-count">2</span></button>
+          </div>
+        </div>
+        <div class="proj-grid" id="proj-grid">
+          <article class="proj-card" data-category="genai">
             <div class="proj-head">
               <span class="proj-num">01</span>
-              <a class="proj-gh" href="https://github.com/iamharshit13/constellation" target="_blank" rel="noopener" aria-label="constellation GitHub Repository">GitHub ↗</a>
+              <a class="proj-gh" href="https://github.com/iamharshit13/constellation" target="_blank" rel="noopener noreferrer" aria-label="constellation GitHub Repository">GitHub ↗</a>
             </div>
             <h3 class="proj-title">constellation</h3>
             <p class="proj-desc">Built a unified intelligence platform that connects enterprise knowledge, live signals, and workflow tools to provide context-aware recommendations and faster operational decisions.</p>
@@ -185,10 +364,10 @@
             </div>
           </article>
 
-          <article class="proj-card">
+          <article class="proj-card" data-category="genai">
             <div class="proj-head">
               <span class="proj-num">02</span>
-              <a class="proj-gh" href="https://github.com/iamharshit13/CEREBRO_AI" target="_blank" rel="noopener" aria-label="CEREBRO_AI GitHub Repository">GitHub ↗</a>
+              <a class="proj-gh" href="https://github.com/iamharshit13/CEREBRO_AI" target="_blank" rel="noopener noreferrer" aria-label="CEREBRO_AI GitHub Repository">GitHub ↗</a>
             </div>
             <h3 class="proj-title">CEREBRO_AI</h3>
             <p class="proj-desc">Developed an agentic AI framework for enterprise automation with memory-aware reasoning, multi-tool orchestration, and modular APIs for rapid workflow deployment.</p>
@@ -197,10 +376,10 @@
             </div>
           </article>
 
-          <article class="proj-card">
+          <article class="proj-card" data-category="systems">
             <div class="proj-head">
               <span class="proj-num">03</span>
-              <a class="proj-gh" href="https://github.com/iamharshit13/microverse-app" target="_blank" rel="noopener" aria-label="microverse-app GitHub Repository">GitHub ↗</a>
+              <a class="proj-gh" href="https://github.com/iamharshit13/microverse-app" target="_blank" rel="noopener noreferrer" aria-label="microverse-app GitHub Repository">GitHub ↗</a>
             </div>
             <h3 class="proj-title">Microverse — Distributed Recommendation Platform</h3>
             <p class="proj-desc">Engineered a distributed recommendation platform using containerised microservices, event-driven processing, and automated CI/CD to deliver low-latency, high-throughput personalization at scale.</p>
@@ -209,7 +388,7 @@
             </div>
           </article>
 
-          <article class="proj-card">
+          <article class="proj-card" data-category="research">
             <div class="proj-head">
               <span class="proj-num">04</span>
             </div>
@@ -220,7 +399,7 @@
             </div>
           </article>
 
-          <article class="proj-card proj-pub">
+          <article class="proj-card proj-pub" data-category="research">
             <div class="proj-head">
               <span class="proj-num">05</span>
               <span class="proj-badge">Publication · Sept 2020</span>
@@ -230,7 +409,7 @@
             <div class="proj-tags">
               <span>Deep Learning</span><span>CNNs</span><span>Computer Vision</span><span>Research</span>
             </div>
-            <a class="proj-doi" href="https://doi.org/10.22214/ijraset.2020.31693" target="_blank" rel="noopener">DOI: 10.22214/ijraset.2020.31693 ↗</a>
+            <a class="proj-doi" href="https://doi.org/10.22214/ijraset.2020.31693" target="_blank" rel="noopener noreferrer">DOI: 10.22214/ijraset.2020.31693 ↗</a>
           </article>
         </div>
       </section>
@@ -240,65 +419,65 @@
         <div class="sec-label">04 — Skills</div>
         <div class="skills-wrap">
 
-          <div class="sg">
-            <div class="sg-title">Generative AI &amp; LLMs</div>
+          <div class="sg sg-ai">
+            <div class="sg-title"><span class="sg-dot d-ai" aria-hidden="true"></span>Generative AI &amp; LLMs</div>
             <div class="sg-tags">
-              <span class="tag tp">OpenAI / GPT-4</span>
-              <span class="tag tp">LangChain</span>
-              <span class="tag tp">LlamaIndex</span>
-              <span class="tag tp">AWS Bedrock</span>
-              <span class="tag tp">RAG</span>
-              <span class="tag tp">AI Agents</span>
-              <span class="tag tp">Prompt Engineering</span>
-              <span class="tag tp">ChromaDB</span>
-              <span class="tag tp">Vector Databases</span>
-              <span class="tag tp">Hugging Face</span>
+              <span class="tag">OpenAI / GPT-4</span>
+              <span class="tag">LangChain</span>
+              <span class="tag">LlamaIndex</span>
+              <span class="tag">AWS Bedrock</span>
+              <span class="tag">RAG</span>
+              <span class="tag">AI Agents</span>
+              <span class="tag">Prompt Engineering</span>
+              <span class="tag">ChromaDB</span>
+              <span class="tag">Vector Databases</span>
+              <span class="tag">Hugging Face</span>
             </div>
           </div>
 
-          <div class="sg">
-            <div class="sg-title">Backend &amp; APIs</div>
+          <div class="sg sg-be">
+            <div class="sg-title"><span class="sg-dot d-be" aria-hidden="true"></span>Backend &amp; APIs</div>
             <div class="sg-tags">
-              <span class="tag tc">Python</span>
-              <span class="tag tc">FastAPI</span>
-              <span class="tag tc">Flask</span>
-              <span class="tag tc">Django</span>
-              <span class="tag tc">REST APIs</span>
-              <span class="tag tc">Microservices</span>
-              <span class="tag tc">System Design</span>
-              <span class="tag tc">Distributed Systems</span>
-              <span class="tag tc">JavaScript</span>
-              <span class="tag tc">React</span>
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Flask</span>
+              <span class="tag">Django</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag">Microservices</span>
+              <span class="tag">System Design</span>
+              <span class="tag">Distributed Systems</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">React</span>
             </div>
           </div>
 
-          <div class="sg">
-            <div class="sg-title">Data Engineering</div>
+          <div class="sg sg-data">
+            <div class="sg-title"><span class="sg-dot d-data" aria-hidden="true"></span>Data Engineering</div>
             <div class="sg-tags">
-              <span class="tag tt">StreamSets</span>
-              <span class="tag tt">Snowflake</span>
-              <span class="tag tt">Kafka</span>
-              <span class="tag tt">ETL / Reverse ETL</span>
-              <span class="tag tt">PostgreSQL</span>
-              <span class="tag tt">MySQL</span>
-              <span class="tag tt">Amazon RDS</span>
-              <span class="tag tt">ServiceNow</span>
-              <span class="tag tt">SAP Integration</span>
+              <span class="tag">StreamSets</span>
+              <span class="tag">Snowflake</span>
+              <span class="tag">Kafka</span>
+              <span class="tag">ETL / Reverse ETL</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Amazon RDS</span>
+              <span class="tag">ServiceNow</span>
+              <span class="tag">SAP Integration</span>
             </div>
           </div>
 
-          <div class="sg">
-            <div class="sg-title">Cloud &amp; DevOps</div>
+          <div class="sg sg-cloud">
+            <div class="sg-title"><span class="sg-dot d-cloud" aria-hidden="true"></span>Cloud &amp; DevOps</div>
             <div class="sg-tags">
-              <span class="tag tg">AWS</span>
-              <span class="tag tg">Azure</span>
-              <span class="tag tg">Oracle Cloud</span>
-              <span class="tag tg">Docker</span>
-              <span class="tag tg">Kubernetes</span>
-              <span class="tag tg">GitHub Actions</span>
-              <span class="tag tg">CI/CD</span>
-              <span class="tag tg">Linux</span>
-              <span class="tag tg">Bash</span>
+              <span class="tag">AWS</span>
+              <span class="tag">Azure</span>
+              <span class="tag">Oracle Cloud</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Kubernetes</span>
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">CI/CD</span>
+              <span class="tag">Linux</span>
+              <span class="tag">Bash</span>
             </div>
           </div>
 
@@ -312,15 +491,23 @@
           <h2 class="contact-heading">Let's build something <em>remarkable.</em></h2>
           <p class="contact-sub">Available for full-time roles and freelance engagements. Based in Pune, India — happy to work remotely or relocate.</p>
           <div class="contact-rows">
-            <a class="cr" href="mailto:harshitagrawal1398@gmail.com">
-              <div class="cr-l"><span class="cr-lbl">Email</span><span class="cr-val">harshitagrawal1398@gmail.com</span></div>
-              <span class="cr-arr">→</span>
-            </a>
-            <a class="cr" href="https://linkedin.com/in/harshitagrawal13" target="_blank" rel="noopener">
+            <div class="cr cr-copy-row">
+              <a class="cr-main" href="mailto:harshitagrawal1398@gmail.com">
+                <div class="cr-l"><span class="cr-lbl">Email</span><span class="cr-val">harshitagrawal1398@gmail.com</span></div>
+              </a>
+              <div class="cr-actions">
+                <button type="button" class="copy-btn" id="copy-email" data-copy="harshitagrawal1398@gmail.com" aria-label="Copy email address">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copy</span>
+                </button>
+                <a class="cr-arr" href="mailto:harshitagrawal1398@gmail.com" aria-label="Send email">→</a>
+              </div>
+            </div>
+            <a class="cr cr-linkedin" href="https://linkedin.com/in/harshitagrawal13" target="_blank" rel="noopener noreferrer">
               <div class="cr-l"><span class="cr-lbl">LinkedIn</span><span class="cr-val">linkedin.com/in/harshitagrawal13</span></div>
               <span class="cr-arr">↗</span>
             </a>
-            <a class="cr" href="https://github.com/iamharshit13" target="_blank" rel="noopener">
+            <a class="cr cr-github" href="https://github.com/iamharshit13" target="_blank" rel="noopener noreferrer">
               <div class="cr-l"><span class="cr-lbl">GitHub</span><span class="cr-val">github.com/iamharshit13</span></div>
               <span class="cr-arr">↗</span>
             </a>
@@ -338,6 +525,12 @@
       <span class="footer-note">Pune · India</span>
     </div>
   </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
