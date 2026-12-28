@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page Not Found — Harshit Agrawal</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0d12'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%236ea8fe' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23edf2f7'%3EHA%3C/text%3E%3C/svg%3E" />
+  <script>
+    try {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .not-found {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .nf-card {
+      max-width: 480px;
+      width: 100%;
+      padding: 44px 32px;
+      border-radius: 16px;
+      background: var(--bg1);
+      border: 1px solid var(--border2);
+      box-shadow: var(--shadow-md);
+    }
+    .nf-code {
+      font-family: var(--fm);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border2);
+      margin-bottom: 20px;
+    }
+    .nf-title {
+      font-family: var(--fh);
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .nf-desc {
+      font-size: 15px;
+      color: var(--muted2);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+  </style>
+</head>
+<body>
+  <main class="not-found">
+    <div class="nf-card">
+      <div class="nf-code">404 · Not Found</div>
+      <h1 class="nf-title">Page doesn't exist.</h1>
+      <p class="nf-desc">The link you followed may be broken or moved. Head back to the portfolio home page.</p>
+      <a class="btn-primary" href="/">Back to Portfolio <span class="arrow">→</span></a>
+    </div>
+  </main>
+</body>
+</html>

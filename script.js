@@ -101,6 +101,25 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { passive: true });
   }
 
+  /* ── Shared roving-focus helper for tablists ─ */
+  function attachTabKeyboardNav(tabs) {
+    const list = Array.from(tabs);
+    list.forEach((tab, i) => {
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (i + 1) % list.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (i - 1 + list.length) % list.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = list.length - 1;
+        if (nextIdx !== -1) {
+          e.preventDefault();
+          list[nextIdx].focus();
+          list[nextIdx].click();
+        }
+      });
+    });
+  }
+
   /* ── Interactive Hero Showcase Tabs ─────────── */
   const scTabs   = document.querySelectorAll('.sc-tab');
   const scPanels = document.querySelectorAll('.sc-panel');
@@ -126,6 +145,7 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
+  attachTabKeyboardNav(scTabs);
 
   /* ── Experience Impact / Tech Details Toggle ─ */
   const lensBtns = document.querySelectorAll('.lens-btn');
@@ -166,6 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sub: '17,000+ emails / day',
         badge: '~1 email / 5s',
         color: 'var(--cyan)',
+        soft: 'var(--cyan-soft)',
         why: 'Azure Functions and event-driven queues decouple bursty supply-chain email traffic from LLM inference so spikes never drop messages or stall downstream systems.',
         tags: ['Azure Functions', 'Event-Driven', 'Python']
       },
@@ -175,6 +196,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sub: 'Input / output safety',
         badge: 'Zero PII leak',
         color: 'var(--violet)',
+        soft: 'var(--violet-soft)',
         why: 'Deterministic PII redaction and validation run before prompts reach the model and before responses leave the service, keeping sensitive logistics data safe and compliant.',
         tags: ['PII Redaction', 'Guardrails', 'Azure Key Vault']
       },
@@ -184,6 +206,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sub: 'Vector retrieval',
         badge: 'HITL 40% → <10%',
         color: 'var(--accent)',
+        soft: 'var(--accent-soft)',
         why: 'Azure AI Search grounds responses in live domain knowledge and SOPs. Tuning chunking, embeddings, and retrieval cut hallucinations and slashed manual escalation.',
         tags: ['Azure AI Search', 'RAG Tuning', 'Embeddings']
       },
@@ -193,6 +216,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sub: 'Azure OpenAI',
         badge: '85%+ accuracy',
         color: 'var(--emerald)',
+        soft: 'var(--emerald-soft)',
         why: 'Stateful multi-turn thread memory parses full mail chains, while function/tool calling executes structured routing and data extraction — validated continuously with eval harnesses.',
         tags: ['Azure OpenAI', 'Function Calling', 'Eval Harnesses']
       },
@@ -202,6 +226,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sub: 'Actions & telemetry',
         badge: '60% effort cut',
         color: 'var(--amber)',
+        soft: 'var(--amber-soft)',
         why: 'Azure Web Services sync structured updates straight into SAP for real-time shipment tracking, while Application Insights and Azure Monitor trace latency, errors, and drift.',
         tags: ['SAP Integration', 'App Insights', 'Azure Monitor']
       }
@@ -213,6 +238,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sub: 'SPA frontend',
         badge: 'Responsive UI',
         color: 'var(--cyan)',
+        soft: 'var(--cyan-soft)',
         why: 'Decoupled React interface consumes versioned REST APIs so frontend iteration stays fast and independent from backend scaling and recommendation releases.',
         tags: ['React', 'JavaScript', 'REST APIs']
       },
@@ -222,6 +248,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sub: 'FastAPI + Django',
         badge: 'Microservices',
         color: 'var(--accent)',
+        soft: 'var(--accent-soft)',
         why: 'Django handles structured domain workflows and admin tooling while FastAPI serves low-latency async inference and recommendation endpoints.',
         tags: ['Python', 'FastAPI', 'Django']
       },
@@ -231,6 +258,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sub: 'Async streaming',
         badge: 'High throughput',
         color: 'var(--violet)',
+        soft: 'var(--violet-soft)',
         why: 'Kafka decouples user interaction ingestion from scoring pipelines, enabling replayability, backpressure handling, and horizontal consumer scaling.',
         tags: ['Kafka', 'Event-Driven', 'Streaming']
       },
@@ -240,6 +268,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sub: 'Hot recommendations',
         badge: 'Low latency',
         color: 'var(--emerald)',
+        soft: 'var(--emerald-soft)',
         why: 'In-memory caching serves precomputed recommendations and hot session features in milliseconds, offloading primary databases under peak traffic.',
         tags: ['Redis', 'Caching', 'Performance']
       },
@@ -249,6 +278,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sub: 'Docker + Actions',
         badge: 'Automated SDLC',
         color: 'var(--amber)',
+        soft: 'var(--amber-soft)',
         why: 'Containerized services on Kubernetes paired with GitHub Actions automate build, test, and deployment workflows with repeatable rollouts and clean isolation.',
         tags: ['Docker', 'Kubernetes', 'GitHub Actions']
       }
@@ -264,12 +294,12 @@ document.addEventListener('DOMContentLoaded', function () {
   const adTags      = document.getElementById('ad-tags');
   const archTabs    = document.querySelectorAll('.arch-tab');
 
-  let activeArch = 'ey';
   let activeNodeIdx = 0;
 
   function renderArchDetail(node) {
     if (!archDetail) return;
     archDetail.style.setProperty('--detail-color', node.color);
+    archDetail.style.setProperty('--detail-soft', node.soft || 'var(--accent-soft)');
     adStep.textContent  = node.step;
     adTitle.textContent = node.title;
     adBadge.textContent = node.badge;
@@ -288,7 +318,6 @@ document.addEventListener('DOMContentLoaded', function () {
   function renderArchDiagram(key, nodeIdx) {
     if (!archDiagram) return;
     const nodes = archData[key] || [];
-    activeArch = key;
     activeNodeIdx = nodeIdx;
     archDiagram.innerHTML = '';
 
@@ -349,10 +378,13 @@ document.addEventListener('DOMContentLoaded', function () {
       renderArchDiagram(key, 0);
     });
   });
+  attachTabKeyboardNav(archTabs);
 
   if (archDiagram) renderArchDiagram('ey', 0);
 
   /* ── Kinetic hero phrase rotation ───────────── */
+  const heroEl = document.getElementById('hero');
+  let isHeroVisible = true;
   const kineticEl = document.getElementById('kinetic-text');
   const phrases = [
     'Generative AI systems',
@@ -363,6 +395,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (kineticEl && !prefersReducedMotion) {
     let idx = 0;
     setInterval(() => {
+      if (document.hidden || !isHeroVisible) return;
       kineticEl.classList.add('is-switching');
       setTimeout(() => {
         idx = (idx + 1) % phrases.length;
@@ -376,7 +409,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const canvas = document.getElementById('hero-canvas');
   if (canvas && !prefersReducedMotion) {
     const ctx = canvas.getContext('2d');
-    const hero = document.getElementById('hero');
+    const hero = heroEl;
     let w = 0, h = 0, dpr = 1;
     let nodes = [];
     const mouse = { x: -9999, y: -9999, active: false };
@@ -471,10 +504,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     window.addEventListener('resize', initCanvas, { passive: true });
 
-    // Pause animation when hero is scrolled out of view
+    // Pause hero canvas and phrase rotation when scrolled out of view
     if ('IntersectionObserver' in window && hero) {
       const heroIO = new IntersectionObserver((entries) => {
         entries.forEach(en => {
+          isHeroVisible = en.isIntersecting;
           if (en.isIntersecting) {
             if (!rafId) rafId = requestAnimationFrame(drawFrame);
           } else if (rafId) {
@@ -621,7 +655,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ── Cursor spotlight, profile tilt & magnetic CTA ─ */
   if (finePointer) {
-    const spotlightCards = document.querySelectorAll('.profile-card, .tl-card, .proj-card, .arch-board, .sg, .ac, .stat-strip, .contact-rows');
+    const spotlightCards = document.querySelectorAll('.showcase-card, .tl-card, .proj-card, .arch-board, .sg, .ac, .stat-strip, .contact-rows');
     spotlightCards.forEach(card => {
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -630,16 +664,16 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
 
-    const profileCard = document.querySelector('.profile-card');
-    if (profileCard && !prefersReducedMotion) {
-      profileCard.addEventListener('pointermove', (e) => {
-        const rect = profileCard.getBoundingClientRect();
+    const showcaseCard = document.querySelector('.showcase-card');
+    if (showcaseCard && !prefersReducedMotion) {
+      showcaseCard.addEventListener('pointermove', (e) => {
+        const rect = showcaseCard.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
-        profileCard.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-2px)`;
+        showcaseCard.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-2px)`;
       });
-      profileCard.addEventListener('pointerleave', () => {
-        profileCard.style.transform = '';
+      showcaseCard.addEventListener('pointerleave', () => {
+        showcaseCard.style.transform = '';
       });
     }
 
@@ -702,7 +736,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   async function copyEmail() {
-    const text = (copyBtn && copyBtn.dataset.copy) || 'harshitagrawal1398@gmail.com';
+    const text = copyBtn && copyBtn.dataset.copy;
+    if (!text) return;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
