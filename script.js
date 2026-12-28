@@ -6,6 +6,31 @@ document.addEventListener('DOMContentLoaded', function () {
   const yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();
 
+  /* ── Dark / Light Theme Toggle ─────────────── */
+  const themeToggle = document.getElementById('theme-toggle');
+  const metaTheme   = document.querySelector('meta[name="theme-color"]');
+
+  function syncThemeUI(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+    }
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'light' ? '#f6f8fc' : '#0a0d12');
+    }
+  }
+
+  const initialTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+  syncThemeUI(initialTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      syncThemeUI(next);
+      try { localStorage.setItem('theme', next); } catch {}
+    });
+  }
+
   /* ── Global silk-lerped cursor spotlight ────── */
   const spotlight = document.getElementById('cursor-spotlight');
   if (spotlight && finePointer && !prefersReducedMotion) {
@@ -72,7 +97,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (btn && mn) {
     btn.addEventListener('click', () => setMenuOpen(!mn.classList.contains('open')));
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 820 && mn.classList.contains('open')) setMenuOpen(false);
+      if (window.innerWidth > 900 && mn.classList.contains('open')) setMenuOpen(false);
     }, { passive: true });
   }
 
@@ -102,13 +127,238 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  /* ── Experience Impact / Tech Details Toggle ─ */
+  const lensBtns = document.querySelectorAll('.lens-btn');
+  lensBtns.forEach(lBtn => {
+    lBtn.addEventListener('click', () => {
+      const group = lBtn.dataset.lensTarget;
+      const lens  = lBtn.dataset.lens;
+
+      document.querySelectorAll(`.lens-btn[data-lens-target="${group}"]`).forEach(b => {
+        const active = b === lBtn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+
+      document.querySelectorAll(`[data-lens-panel^="${group}-"]`).forEach(panel => {
+        const match = panel.dataset.lensPanel === `${group}-${lens}`;
+        if (match) {
+          panel.hidden = false;
+          panel.classList.remove('is-swapping');
+          void panel.offsetWidth;
+          if (!prefersReducedMotion) panel.classList.add('is-swapping');
+        } else {
+          panel.hidden = true;
+          panel.classList.remove('is-swapping');
+        }
+      });
+
+      updateOnScroll();
+    });
+  });
+
+  /* ── Interactive Architecture Explorer ─────── */
+  const archData = {
+    ey: [
+      {
+        step: 'Stage 01',
+        title: 'Mail Ingestion',
+        sub: '17,000+ emails / day',
+        badge: '~1 email / 5s',
+        color: 'var(--cyan)',
+        why: 'Azure Functions and event-driven queues decouple bursty supply-chain email traffic from LLM inference so spikes never drop messages or stall downstream systems.',
+        tags: ['Azure Functions', 'Event-Driven', 'Python']
+      },
+      {
+        step: 'Stage 02',
+        title: 'PII Guardrails',
+        sub: 'Input / output safety',
+        badge: 'Zero PII leak',
+        color: 'var(--violet)',
+        why: 'Deterministic PII redaction and validation run before prompts reach the model and before responses leave the service, keeping sensitive logistics data safe and compliant.',
+        tags: ['PII Redaction', 'Guardrails', 'Azure Key Vault']
+      },
+      {
+        step: 'Stage 03',
+        title: 'RAG & AI Search',
+        sub: 'Vector retrieval',
+        badge: 'HITL 40% → <10%',
+        color: 'var(--accent)',
+        why: 'Azure AI Search grounds responses in live domain knowledge and SOPs. Tuning chunking, embeddings, and retrieval cut hallucinations and slashed manual escalation.',
+        tags: ['Azure AI Search', 'RAG Tuning', 'Embeddings']
+      },
+      {
+        step: 'Stage 04',
+        title: 'Agent & Tool Core',
+        sub: 'Azure OpenAI',
+        badge: '85%+ accuracy',
+        color: 'var(--emerald)',
+        why: 'Stateful multi-turn thread memory parses full mail chains, while function/tool calling executes structured routing and data extraction — validated continuously with eval harnesses.',
+        tags: ['Azure OpenAI', 'Function Calling', 'Eval Harnesses']
+      },
+      {
+        step: 'Stage 05',
+        title: 'SAP & Observability',
+        sub: 'Actions & telemetry',
+        badge: '60% effort cut',
+        color: 'var(--amber)',
+        why: 'Azure Web Services sync structured updates straight into SAP for real-time shipment tracking, while Application Insights and Azure Monitor trace latency, errors, and drift.',
+        tags: ['SAP Integration', 'App Insights', 'Azure Monitor']
+      }
+    ],
+    microverse: [
+      {
+        step: 'Layer 01',
+        title: 'React Client',
+        sub: 'SPA frontend',
+        badge: 'Responsive UI',
+        color: 'var(--cyan)',
+        why: 'Decoupled React interface consumes versioned REST APIs so frontend iteration stays fast and independent from backend scaling and recommendation releases.',
+        tags: ['React', 'JavaScript', 'REST APIs']
+      },
+      {
+        step: 'Layer 02',
+        title: 'API Services',
+        sub: 'FastAPI + Django',
+        badge: 'Microservices',
+        color: 'var(--accent)',
+        why: 'Django handles structured domain workflows and admin tooling while FastAPI serves low-latency async inference and recommendation endpoints.',
+        tags: ['Python', 'FastAPI', 'Django']
+      },
+      {
+        step: 'Layer 03',
+        title: 'Kafka Event Bus',
+        sub: 'Async streaming',
+        badge: 'High throughput',
+        color: 'var(--violet)',
+        why: 'Kafka decouples user interaction ingestion from scoring pipelines, enabling replayability, backpressure handling, and horizontal consumer scaling.',
+        tags: ['Kafka', 'Event-Driven', 'Streaming']
+      },
+      {
+        step: 'Layer 04',
+        title: 'Redis Cache',
+        sub: 'Hot recommendations',
+        badge: 'Low latency',
+        color: 'var(--emerald)',
+        why: 'In-memory caching serves precomputed recommendations and hot session features in milliseconds, offloading primary databases under peak traffic.',
+        tags: ['Redis', 'Caching', 'Performance']
+      },
+      {
+        step: 'Layer 05',
+        title: 'K8s & CI/CD',
+        sub: 'Docker + Actions',
+        badge: 'Automated SDLC',
+        color: 'var(--amber)',
+        why: 'Containerized services on Kubernetes paired with GitHub Actions automate build, test, and deployment workflows with repeatable rollouts and clean isolation.',
+        tags: ['Docker', 'Kubernetes', 'GitHub Actions']
+      }
+    ]
+  };
+
+  const archDiagram = document.getElementById('arch-diagram');
+  const archDetail  = document.getElementById('arch-detail');
+  const adStep      = document.getElementById('ad-step');
+  const adTitle     = document.getElementById('ad-title');
+  const adBadge     = document.getElementById('ad-badge');
+  const adWhy       = document.getElementById('ad-why');
+  const adTags      = document.getElementById('ad-tags');
+  const archTabs    = document.querySelectorAll('.arch-tab');
+
+  let activeArch = 'ey';
+  let activeNodeIdx = 0;
+
+  function renderArchDetail(node) {
+    if (!archDetail) return;
+    archDetail.style.setProperty('--detail-color', node.color);
+    adStep.textContent  = node.step;
+    adTitle.textContent = node.title;
+    adBadge.textContent = node.badge;
+    adWhy.textContent   = node.why;
+    adTags.innerHTML = '';
+    node.tags.forEach(t => {
+      const span = document.createElement('span');
+      span.textContent = t;
+      adTags.appendChild(span);
+    });
+    archDetail.classList.remove('is-swapping');
+    void archDetail.offsetWidth;
+    if (!prefersReducedMotion) archDetail.classList.add('is-swapping');
+  }
+
+  function renderArchDiagram(key, nodeIdx) {
+    if (!archDiagram) return;
+    const nodes = archData[key] || [];
+    activeArch = key;
+    activeNodeIdx = nodeIdx;
+    archDiagram.innerHTML = '';
+
+    nodes.forEach((node, i) => {
+      const btnNode = document.createElement('button');
+      btnNode.type = 'button';
+      btnNode.className = 'arch-node' + (i === nodeIdx ? ' active' : '');
+      btnNode.style.setProperty('--node-color', node.color);
+      btnNode.setAttribute('aria-pressed', String(i === nodeIdx));
+
+      const s1 = document.createElement('span');
+      s1.className = 'an-step';
+      s1.textContent = node.step;
+      const s2 = document.createElement('span');
+      s2.className = 'an-title';
+      s2.textContent = node.title;
+      const s3 = document.createElement('span');
+      s3.className = 'an-sub';
+      s3.textContent = node.sub;
+
+      btnNode.append(s1, s2, s3);
+
+      const activate = () => {
+        if (activeNodeIdx === i && btnNode.classList.contains('active')) return;
+        activeNodeIdx = i;
+        archDiagram.querySelectorAll('.arch-node').forEach((el, j) => {
+          const isAct = j === i;
+          el.classList.toggle('active', isAct);
+          el.setAttribute('aria-pressed', String(isAct));
+        });
+        renderArchDetail(node);
+      };
+
+      btnNode.addEventListener('click', activate);
+      if (finePointer) btnNode.addEventListener('mouseenter', activate);
+
+      archDiagram.appendChild(btnNode);
+
+      if (i < nodes.length - 1) {
+        const arr = document.createElement('div');
+        arr.className = 'arch-arrow';
+        arr.setAttribute('aria-hidden', 'true');
+        archDiagram.appendChild(arr);
+      }
+    });
+
+    if (nodes[nodeIdx]) renderArchDetail(nodes[nodeIdx]);
+  }
+
+  archTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.arch;
+      archTabs.forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      renderArchDiagram(key, 0);
+    });
+  });
+
+  if (archDiagram) renderArchDiagram('ey', 0);
+
   /* ── Kinetic hero phrase rotation ───────────── */
   const kineticEl = document.getElementById('kinetic-text');
   const phrases = [
     'Generative AI systems',
     'multi-agent workflows',
     'RAG & eval pipelines',
-    'distributed backends'
+    'enterprise AI platforms'
   ];
   if (kineticEl && !prefersReducedMotion) {
     let idx = 0;
@@ -166,12 +416,15 @@ document.addEventListener('DOMContentLoaded', function () {
         if (a.x < 0 || a.x > w) a.vx *= -1;
         if (a.y < 0 || a.y > h) a.vy *= -1;
 
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
         if (mouse.active) {
           const dx = mouse.x - a.x;
           const dy = mouse.y - a.y;
           const dist = Math.hypot(dx, dy);
           if (dist < 170 && dist > 1) {
-            ctx.strokeStyle = `rgba(110, 168, 254, ${(1 - dist / 170) * 0.24})`;
+            ctx.strokeStyle = isLight
+              ? `rgba(37, 99, 235, ${(1 - dist / 170) * 0.22})`
+              : `rgba(110, 168, 254, ${(1 - dist / 170) * 0.24})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -184,7 +437,9 @@ document.addEventListener('DOMContentLoaded', function () {
           const b = nodes[j];
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
           if (dist < 135) {
-            ctx.strokeStyle = `rgba(148, 163, 184, ${(1 - dist / 135) * 0.14})`;
+            ctx.strokeStyle = isLight
+              ? `rgba(51, 65, 85, ${(1 - dist / 135) * 0.14})`
+              : `rgba(148, 163, 184, ${(1 - dist / 135) * 0.14})`;
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -366,7 +621,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ── Cursor spotlight, profile tilt & magnetic CTA ─ */
   if (finePointer) {
-    const spotlightCards = document.querySelectorAll('.profile-card, .tl-card, .proj-card, .sg, .ac, .stat-strip, .contact-rows');
+    const spotlightCards = document.querySelectorAll('.profile-card, .tl-card, .proj-card, .arch-board, .sg, .ac, .stat-strip, .contact-rows');
     spotlightCards.forEach(card => {
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -403,10 +658,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ── Projects filter tabs ───────────────────── */
-  const filterBtns = document.querySelectorAll('.pf-btn');
+  const filterBtns = document.querySelectorAll('#projects .pf-btn[data-filter]');
   const projCards  = document.querySelectorAll('#proj-grid .proj-card');
 
   function applyProjectFilter(filter) {
+    if (!filter) return;
     filterBtns.forEach(b => {
       const active = b.dataset.filter === filter;
       b.classList.toggle('active', active);

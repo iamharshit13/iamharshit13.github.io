@@ -19,7 +19,16 @@
   <meta name="twitter:title" content="Harshit Agrawal — Software Engineer" />
   <meta name="twitter:description" content="Senior Software Engineer specialising in Generative AI, LLM Applications, and Distributed Systems." />
 
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -41,23 +50,31 @@
       </a>
       <nav class="nav" aria-label="Primary navigation">
         <div class="nav-pill">
-          <a href="#about"      class="nav-link">About</a>
-          <a href="#experience" class="nav-link">Experience</a>
-          <a href="#projects"   class="nav-link">Projects</a>
-          <a href="#skills"     class="nav-link">Skills</a>
-          <a href="#contact"    class="nav-link">Contact</a>
+          <a href="#about"        class="nav-link">About</a>
+          <a href="#experience"   class="nav-link">Experience</a>
+          <a href="#projects"     class="nav-link">Projects</a>
+          <a href="#architecture" class="nav-link">Architecture</a>
+          <a href="#skills"       class="nav-link">Skills</a>
+          <a href="#contact"      class="nav-link">Contact</a>
         </div>
       </nav>
-      <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
-        <span></span><span></span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Toggle theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
-      <a href="#about"      class="nav-link">About</a>
-      <a href="#experience" class="nav-link">Experience</a>
-      <a href="#projects"   class="nav-link">Projects</a>
-      <a href="#skills"     class="nav-link">Skills</a>
-      <a href="#contact"    class="nav-link">Contact</a>
+      <a href="#about"        class="nav-link">About</a>
+      <a href="#experience"   class="nav-link">Experience</a>
+      <a href="#projects"     class="nav-link">Projects</a>
+      <a href="#architecture" class="nav-link">Architecture</a>
+      <a href="#skills"       class="nav-link">Skills</a>
+      <a href="#contact"      class="nav-link">Contact</a>
     </nav>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
@@ -210,11 +227,11 @@
         <div class="stat-strip reveal delay-4">
           <div class="ss-item"><span class="ss-num c-sapphire" data-count="5" data-suffix="+">5+</span><span class="ss-lbl">Years experience</span></div>
           <div class="ss-div"></div>
-          <div class="ss-item"><span class="ss-num c-cyan" data-count="17" data-suffix="K+">17K+</span><span class="ss-lbl">Daily emails automated</span></div>
+          <div class="ss-item"><span class="ss-num c-cyan" data-count="17" data-suffix="K+">17K+</span><span class="ss-lbl">Emails / day</span></div>
           <div class="ss-div"></div>
-          <div class="ss-item"><span class="ss-num c-emerald" data-count="90" data-suffix="%">90%</span><span class="ss-lbl">Manual workload cut</span></div>
+          <div class="ss-item"><span class="ss-num c-emerald" data-count="90" data-suffix="%">90%</span><span class="ss-lbl">Workload cut</span></div>
           <div class="ss-div"></div>
-          <div class="ss-item"><span class="ss-num c-violet" data-count="85" data-suffix="%+">85%+</span><span class="ss-lbl">LLM response accuracy</span></div>
+          <div class="ss-item"><span class="ss-num c-violet" data-count="85" data-suffix="%+">85%+</span><span class="ss-lbl">LLM accuracy</span></div>
         </div>
       </div>
     </section>
@@ -223,7 +240,7 @@
 
       <!-- ABOUT -->
       <section id="about" class="section reveal">
-        <div class="sec-label">01 — About</div>
+        <div class="sec-label">01 · About</div>
         <div class="about-grid">
           <div class="about-text">
             <p class="about-lead">
@@ -267,7 +284,7 @@
 
       <!-- EXPERIENCE -->
       <section id="experience" class="section reveal">
-        <div class="sec-label">02 — Experience</div>
+        <div class="sec-label">02 · Experience</div>
         <div class="timeline" id="timeline">
           <div class="tl-track" aria-hidden="true"><div class="tl-progress" id="tl-progress"></div></div>
 
@@ -283,7 +300,13 @@
             <article class="tl-card">
               <div class="tl-card-head">
                 <h3 class="tl-role">Senior Consultant — Software Engineer, GenAI</h3>
-                <span class="tl-badge-now"><span class="dot-mini" aria-hidden="true"></span>Current</span>
+                <div class="tl-head-right">
+                  <div class="tl-lens" role="group" aria-label="EY view mode">
+                    <button type="button" class="lens-btn active" data-lens-target="ey" data-lens="impact" aria-pressed="true">Impact</button>
+                    <button type="button" class="lens-btn" data-lens-target="ey" data-lens="tech" aria-pressed="false">Tech Details</button>
+                  </div>
+                  <span class="tl-badge-now"><span class="dot-mini" aria-hidden="true"></span>Current</span>
+                </div>
               </div>
               <div class="tl-metrics" aria-label="Key impact metrics">
                 <div class="tm"><strong>17,000+</strong><span>emails / day</span></div>
@@ -294,12 +317,19 @@
               <div class="tl-tags">
                 <span>Azure OpenAI</span><span>Azure AI Search</span><span>LangChain</span><span>LlamaIndex</span><span>Azure Functions</span><span>SAP</span><span>Python</span>
               </div>
-              <ul class="tl-list">
+              <ul class="tl-list" data-lens-panel="ey-impact">
                 <li>Built and deployed a production Azure-hosted GenAI email automation platform for logistics and supply chain using Azure OpenAI, processing <strong>17,000+ emails daily</strong> (~1 every 5 seconds) and <strong>reducing manual intervention by 60%</strong>.</li>
                 <li>Architected stateful email thread intelligence with multi-turn memory, context handling, and <strong>function/tool calling</strong> to parse full mail chains, execute structured actions, and extract accurate data across conversations.</li>
                 <li>Engineered LLM evaluation harnesses and <strong>Azure AI Search RAG tuning</strong> with iterative prompt optimization, lifting response accuracy from <strong>&lt;60% to consistently above 85%+</strong> and cutting human-in-the-loop dependency from <strong>40% to under 10%</strong>.</li>
                 <li>Developed scalable, API-driven backend services on <strong>Azure (Functions, Web Services)</strong> integrated with <strong>SAP enterprise data</strong> for real-time shipment tracking, workflow automation, and operational insights.</li>
                 <li>Applied <strong>PII redaction and LLM guardrails</strong> alongside Application Insights, Azure Monitor, and Key Vault for secure, observable production operations, collaborating directly with client stakeholders during milestone reviews.</li>
+              </ul>
+              <ul class="tl-list" data-lens-panel="ey-tech" hidden>
+                <li><strong>Agentic orchestration:</strong> Azure OpenAI pipelines with stateful multi-turn thread memory, mail-chain parsing, and structured <strong>function/tool calling</strong> for deterministic downstream actions.</li>
+                <li><strong>Retrieval &amp; evals:</strong> Hybrid vector retrieval tuning on <strong>Azure AI Search</strong> paired with automated LLM evaluation harnesses and domain-specific prompt iteration loops.</li>
+                <li><strong>Enterprise backend:</strong> Event-driven Python microservices on <strong>Azure Functions &amp; Web Services</strong> integrated with <strong>SAP APIs</strong> for live shipment tracking and status updates.</li>
+                <li><strong>Safety &amp; LLMOps:</strong> Input/output <strong>PII redaction and guardrails</strong>, centralized secrets via <strong>Azure Key Vault</strong>, and production tracing/alerting with Application Insights &amp; Azure Monitor.</li>
+                <li><strong>Delivery model:</strong> Converted client solution designs into modular, tested GenAI components with documented technical artifacts across agile milestone reviews.</li>
               </ul>
             </article>
           </div>
@@ -316,7 +346,13 @@
             <article class="tl-card">
               <div class="tl-card-head">
                 <h3 class="tl-role">Senior Software Engineer</h3>
-                <span class="tl-tenure">4 yrs</span>
+                <div class="tl-head-right">
+                  <div class="tl-lens" role="group" aria-label="Persistent Systems view mode">
+                    <button type="button" class="lens-btn active" data-lens-target="persistent" data-lens="impact" aria-pressed="true">Impact</button>
+                    <button type="button" class="lens-btn" data-lens-target="persistent" data-lens="tech" aria-pressed="false">Tech Details</button>
+                  </div>
+                  <span class="tl-tenure">4 yrs</span>
+                </div>
               </div>
               <div class="tl-metrics" aria-label="Key impact metrics">
                 <div class="tm"><strong>90%</strong><span>workload automated</span></div>
@@ -327,12 +363,19 @@
               <div class="tl-tags">
                 <span>GPT-4</span><span>AWS Bedrock</span><span>LangChain</span><span>LlamaIndex</span><span>Snowflake</span><span>Kafka</span><span>StreamSets</span>
               </div>
-              <ul class="tl-list">
+              <ul class="tl-list" data-lens-panel="persistent-impact">
                 <li>Architected and delivered a production GenAI SaaS platform automating multi-workflow operations across thousands of enterprise users — <strong>cutting manual workload by 90%</strong> and <strong>accelerating turnaround by 30%</strong>.</li>
                 <li>Led end-to-end system design and multi-agent LLM/RAG architecture using <strong>GPT-4, LangChain, LlamaIndex, and AWS Bedrock</strong>, owning agent orchestration, tool calling, embeddings, vector search, APIs, and cloud infrastructure.</li>
                 <li>Improved <strong>LLM response accuracy by 35%</strong> through advanced prompt engineering, RAG pipeline optimization, and OpenAPI integrations — reducing hallucinations and increasing client trust in AI outputs.</li>
                 <li>Built <strong>65+ high-throughput ETL and real-time data pipelines</strong> with Snowflake, Kafka, and StreamSets, <strong>increasing pipeline performance by 50%</strong> to power real-time operational insights across workflows.</li>
                 <li>Progressed from individual contributor to <strong>technical lead of 3–5 engineers</strong>, driving architecture decisions, CI/CD, and cloud tuning to <strong>cut AWS &amp; Oracle Cloud costs by 20%</strong> while maintaining <strong>95%+ uptime</strong>.</li>
+              </ul>
+              <ul class="tl-list" data-lens-panel="persistent-tech" hidden>
+                <li><strong>LLM/RAG stack:</strong> End-to-end architecture across <strong>GPT-4, AWS Bedrock, LangChain, and LlamaIndex</strong> — covering agent orchestration, tool calling, embeddings, and vector search.</li>
+                <li><strong>API &amp; service layer:</strong> Distributed backend APIs with <strong>OpenAPI specifications</strong>, hallucination-mitigation prompt workflows, and robust orchestration across enterprise workflows.</li>
+                <li><strong>Data &amp; streaming:</strong> Designed <strong>65+ ETL &amp; real-time ingestion pipelines</strong> combining <strong>Snowflake, Kafka, and StreamSets</strong> for low-latency operational analytics.</li>
+                <li><strong>Cloud &amp; reliability:</strong> Automated provisioning, CI/CD, monitoring, and observability across <strong>AWS &amp; Oracle Cloud</strong> to sustain <strong>95%+ uptime</strong> and trim infrastructure spend.</li>
+                <li><strong>Engineering leadership:</strong> Progressed from IC to <strong>tech lead of 3–5 engineers</strong>, owning architecture decisions, code reviews, sprint delivery, and client-facing communication.</li>
               </ul>
             </article>
           </div>
@@ -343,7 +386,7 @@
       <!-- PROJECTS -->
       <section id="projects" class="section reveal">
         <div class="sec-head">
-          <div class="sec-label">03 — Projects &amp; Publications</div>
+          <div class="sec-label">03 · Projects &amp; Publications</div>
           <div class="proj-filters" role="group" aria-label="Filter projects by category">
             <button type="button" class="pf-btn active" data-filter="all" aria-pressed="true">All <span class="pf-count">5</span></button>
             <button type="button" class="pf-btn" data-filter="genai" aria-pressed="false">GenAI <span class="pf-count">2</span></button>
@@ -391,6 +434,7 @@
           <article class="proj-card" data-category="research">
             <div class="proj-head">
               <span class="proj-num">04</span>
+              <span class="proj-private">ML Project</span>
             </div>
             <h3 class="proj-title">E-Commerce Image Intelligence</h3>
             <p class="proj-desc">Built a computer-vision powered cataloguing system that combines custom ML models with Google Vision and automated scraping pipelines to accelerate large-scale product onboarding.</p>
@@ -414,9 +458,36 @@
         </div>
       </section>
 
+      <!-- ARCHITECTURE -->
+      <section id="architecture" class="section reveal">
+        <div class="sec-head">
+          <div class="sec-label">04 · System Architecture</div>
+          <div class="proj-filters" role="tablist" aria-label="Select architecture blueprint">
+            <button type="button" class="pf-btn arch-tab active" role="tab" aria-selected="true" data-arch="ey">EY Email Engine</button>
+            <button type="button" class="pf-btn arch-tab" role="tab" aria-selected="false" data-arch="microverse">Microverse Platform</button>
+          </div>
+        </div>
+
+        <div class="arch-board" id="arch-board">
+          <div class="arch-hint">Click or hover any node to inspect the design rationale</div>
+          <div class="arch-diagram" id="arch-diagram" role="group" aria-label="Architecture flow nodes"></div>
+          <div class="arch-detail" id="arch-detail" aria-live="polite">
+            <div class="ad-head">
+              <div>
+                <span class="ad-step" id="ad-step">Stage 01</span>
+                <h3 class="ad-title" id="ad-title"></h3>
+              </div>
+              <span class="ad-badge" id="ad-badge"></span>
+            </div>
+            <p class="ad-why" id="ad-why"></p>
+            <div class="ad-tags" id="ad-tags"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- SKILLS -->
       <section id="skills" class="section reveal">
-        <div class="sec-label">04 — Skills</div>
+        <div class="sec-label">05 · Skills</div>
         <div class="skills-wrap">
 
           <div class="sg sg-ai">
@@ -486,7 +557,7 @@
 
       <!-- CONTACT -->
       <section id="contact" class="section reveal">
-        <div class="sec-label">05 — Contact</div>
+        <div class="sec-label">06 · Contact</div>
         <div class="contact-wrap">
           <h2 class="contact-heading">Let's build something <em>remarkable.</em></h2>
           <p class="contact-sub">Available for full-time roles and freelance engagements. Based in Pune, India — happy to work remotely or relocate.</p>
